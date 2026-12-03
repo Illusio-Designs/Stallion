@@ -10,7 +10,6 @@ import '../../data/repo/event_repo.dart';
 import '../../data/repo/party_repo.dart';
 import '../../data/repo/salesman_repo.dart';
 import '../../data/repo/user_repo.dart';
-import '../../utils/extension/list_utility.dart';
 import 'user_state.dart';
 
 class UserNotifier extends StateNotifier<UserState> {
@@ -36,14 +35,13 @@ class UserNotifier extends StateNotifier<UserState> {
       final party = await partyRepo.getParty();
       final salesman = await salesmanRepo.getSalesmen();
       final distributor = await distributorRepo.getDistributors();
-      UserRoles? role;
-      if (roles != null && roles.isNotEmpty) {
-        final roleName = roles.first.roleName;
-        if (roleName != null && roleName.isNotEmpty) {
-          role = UserRoles.values.firstWhereOrNull(
-            (e) => e.roleName == roleName,
-          );
-        }
+      final savedRole = await userRepo.sharedPrefService.getRole();
+      final role = selectMobileRole(
+        roles?.map((assignment) => assignment.roleName) ?? const [],
+        preferred: savedRole,
+      );
+      if (role != null && role.roleName != savedRole) {
+        await userRepo.sharedPrefService.setRole(role.roleName);
       }
       List<PartyModel> parties = [];
       if (salesman != null) {
@@ -55,6 +53,7 @@ class UserNotifier extends StateNotifier<UserState> {
       state = state.copyWith(
         currentUser: user,
         role: role,
+        clearRole: role == null,
         party: party,
         salesman: salesman,
         distributor: distributor,
@@ -66,6 +65,7 @@ class UserNotifier extends StateNotifier<UserState> {
       state = state.copyWith(
         isLoading: false,
         errorMessage: userRepo.errorMessage,
+        clearRole: true,
       );
     }
   }

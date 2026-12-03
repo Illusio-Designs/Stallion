@@ -41,14 +41,18 @@ class Msg91OtpService {
       response != null && response['type'] == 'success';
 
   String? _extractAccessToken(Map<String, dynamic> response) {
-    final token =
-        response['message'] ??
-        response['access-token'] ??
-        response['accessToken'] ??
-        response['token'];
-    final value = token?.toString();
-    if (value == null || value.isEmpty) return null;
-    return value;
+    final candidates = [
+      response['access-token'],
+      response['accessToken'],
+      response['token'],
+      response['message'],
+    ];
+    final jwt = RegExp(r'^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$');
+    for (final value in candidates.whereType<String>()) {
+      final token = value.trim();
+      if (jwt.hasMatch(token)) return token;
+    }
+    return null;
   }
 
   /// Sends OTP; returns the MSG91 [reqId] needed for verify/retry.

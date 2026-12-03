@@ -120,20 +120,14 @@ class UserApiService extends ApiService {
         ),
       });
 
-      final url = ApiRoutes.uploadProfileRoute;
-      CancelToken cancelToken = CancelToken();
-      cancelTokens[url] = cancelToken;
-
-      final response = await dio.post<Map<String, dynamic>>(
-        url,
-        data: formData,
-        options: Options(headers: {'Authorization': 'Bearer $accessToken'}),
-        cancelToken: cancelToken,
+      final response = await sendReq<Map<String, dynamic>>(
+        ApiRoutes.uploadProfileRoute,
+        ApiRequestType.post,
+        formData,
+        headers: {'Authorization': 'Bearer $accessToken'},
       );
 
-      cancelTokens.remove(url);
-
-      if (response.statusCode == 200 || response.statusCode == 201) {
+      if (response.status == ApiStatus.success) {
         if (response.data != null) {
           task.data = UserModel.fromJson(response.data!);
           task.status = ApiStatus.success;
@@ -142,26 +136,9 @@ class UserApiService extends ApiService {
           task.status = ApiStatus.fail;
         }
       } else {
-        task.errorMessage = response.data?['message'].toString() ?? '';
-        task.status = ApiStatus.fail;
-      }
-    } on DioException catch (e) {
-      if (e.response?.statusCode == 401) {
-        task.status = ApiStatus.unauthorized;
-        task.errorMessage = 'Unauthorized';
-        return task;
-      }
-      if (CancelToken.isCancel(e)) {
-        task.status = ApiStatus.requestCancelled;
-        task.errorMessage = 'Request Cancelled by user';
-      } else {
-        task.data = null;
-        task.status = ApiStatus.serverError;
-        task.errorMessage =
-            e.response?.data['message'].toString() ??
-            e.response?.data['error'].toString() ??
-            e.message ??
-            '';
+        task.errorMessage = response.errorMessage;
+        task.httpStatusCode = response.httpStatusCode;
+        task.status = response.status;
       }
     } on Exception catch (e) {
       task.errorMessage = e.toString();

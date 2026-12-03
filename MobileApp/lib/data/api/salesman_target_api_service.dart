@@ -1,3 +1,4 @@
+import '../../utils/api_response_parser.dart';
 import '../../constants/api_routes.dart';
 import '../models/salesman_target.dart';
 import 'api_service.dart';
@@ -9,25 +10,32 @@ class SalesmanTargetApiService extends ApiService {
   }) async {
     ApiTask<List<SalesmanTargetModel>> task = ApiTask.empty();
     try {
-      final response = await sendReq<List<dynamic>>(
-        ApiRoutes.salesmanTargetsRoute,
-        ApiRequestType.get,
-        null,
-        headers: {'Authorization': 'Bearer $accessToken'},
-      );
-      if (response.status == ApiStatus.success && response.data != null) {
-        task.data = response.data!
-            .map(
-              (e) => SalesmanTargetModel.fromJson(
-                e as Map<String, dynamic>,
-              ),
-            )
-            .toList();
-        task.status = ApiStatus.success;
-      } else {
-        task.errorMessage = response.errorMessage;
-        task.status = ApiStatus.fail;
+      final targets = <SalesmanTargetModel>[];
+      var page = 1;
+      while (true) {
+        final response = await sendReq<Map<String, dynamic>>(
+          '${ApiRoutes.salesmanTargetsRoute}?page=$page&limit=100',
+          ApiRequestType.get,
+          null,
+          headers: {'Authorization': 'Bearer $accessToken'},
+        );
+        if (response.status != ApiStatus.success || response.data == null) {
+          task.errorMessage = response.errorMessage;
+          task.httpStatusCode = response.httpStatusCode;
+          task.status = ApiStatus.fail;
+          return task;
+        }
+
+        final result = parsePaginatedList(
+          response.data,
+          SalesmanTargetModel.fromJson,
+        );
+        targets.addAll(result.data);
+        if (!result.pagination.hasMore) break;
+        page += 1;
       }
+      task.data = targets;
+      task.status = ApiStatus.success;
     } on Exception catch (e) {
       task.errorMessage = e.toString();
       task.status = ApiStatus.fail;

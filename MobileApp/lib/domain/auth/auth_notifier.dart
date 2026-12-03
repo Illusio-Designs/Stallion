@@ -115,8 +115,6 @@ class AuthNotifier extends StateNotifier<AuthState> {
 
     final role = authRepo.role;
     if (role == null || !allowedRoles.contains(role)) {
-      // Token was already written by the repo — clear it so restart cannot
-      // auto-enter as admin / office roles.
       await authRepo.logout();
       await sharedPrefService.clearAll();
       state = AuthState(
@@ -139,12 +137,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
   Future<void> logout() async {
     await authRepo.logout();
     await sharedPrefService.clearAll();
-    state = state.copyWith(
-      accessToken: null,
-      errorMessage: null,
-      clearPhoneNumber: true,
-      clearOtpReqId: true,
-    );
+    state = const AuthState();
   }
 
   Future<bool> checkToken() async {

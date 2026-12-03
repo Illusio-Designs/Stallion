@@ -36,5 +36,5 @@ class AuthState extends Equatable {
   }
 
   @override
-  List<Object?> get props => [accessToken, errorMessage, phoneNumber, otpReqId];
+  List<Object?> get props => [accessToken, errorMessage, phoneNumber, otpReqId, role];
 }
