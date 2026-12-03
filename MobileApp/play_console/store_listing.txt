@@ -1,0 +1,55 @@
+=== APP PURPOSE (Play Console / App content) ===
+Stallion Eyewear Team is an internal enterprise app for Stallion Eyewear’s registered salesmen, distributors, and parties. It supports field sales operations including product browsing, order placement, party management, visit check-ins with location, expense submission, and role-based order tracking. The app is not for public consumers; access is restricted to company-provisioned accounts.
+
+=== SHORT DESCRIPTION (80 chars max) ===
+Internal Stallion Eyewear app for salesmen, distributors & parties.
+
+=== LONG DESCRIPTION (4000 chars max) ===
+Stallion Eyewear Team is the official internal mobile app for Stallion Eyewear’s field and channel partners. It connects salesmen, distributors, and authorized parties on one secure platform so day-to-day eyewear selling, visiting, and order operations stay organized and up to date.
+
+WHO THIS APP IS FOR
+This app is intended only for Stallion Eyewear’s registered team members and business partners. Access is limited to accounts created by Stallion Eyewear. New users cannot self-register. If you are not a Stallion Eyewear salesman, distributor, or party, this app will not be useful to you.
+
+SALESMEN
+• Sign in securely with your registered mobile number and OTP
+• Browse Stallion Eyewear products, collections, and trays
+• Place and track orders for your assigned parties
+• Log field check-ins with location when visiting retailers or parties
+• Manage party details and verify visit locations
+• Submit travel and business expenses with bill photos
+• View targets, order history, and performance insights
+
+DISTRIBUTORS
+• Access your distributor workspace with role-based navigation
+• Review and manage orders linked to your network
+• Stay aligned with product availability and channel activity
+• Coordinate with assigned parties through the shared Stallion workflow
+
+PARTIES
+• Sign in with your authorized Stallion Eyewear account
+• Browse products and place orders suited to your account
+• Track order status and history
+• Keep your business profile and related details current
+
+CORE CAPABILITIES
+• Secure phone OTP authentication for pre-registered users
+• Product catalog browsing with order and cart support
+• Order placement, quotes, and order history
+• Party onboarding and updates (where permitted by role)
+• Salesman check-ins and location verification for field visits
+• Expense capture with image uploads for bills and receipts
+• Role-based home screens and navigation for salesman, distributor, and party users
+
+DATA & PRIVACY
+Stallion Eyewear Team collects account, profile, order, expense, and location data needed to run field sales and channel operations. Location is used for check-ins, visit verification, and related business workflows. Photos may be uploaded for profile images and expense bills. Data is processed for Stallion Eyewear’s internal business use according to company policy.
+
+IMPORTANT
+• Internal / enterprise use only
+• Requires an existing Stallion Eyewear account
+• Internet connection required
+• Location permission is needed for check-ins and visit-related features
+• Photo/media permission is needed to upload profile or expense images
+
+Support: Contact your Stallion Eyewear administrator or company support channel for access, account issues, or feature help.
+
+Stallion Eyewear Team — built to keep our sales force, distributors, and parties moving together.
