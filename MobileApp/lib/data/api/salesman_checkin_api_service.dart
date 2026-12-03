@@ -175,29 +175,4 @@ class SalesmanCheckinApiService extends ApiService {
     }
     return task;
   }
-
-  Future<ApiTask<void>> deleteSalesmanCheckin({
-    required String accessToken,
-    required String checkinId,
-  }) async {
-    ApiTask<void> task = ApiTask.empty();
-    try {
-      final response = await sendReq<void>(
-        ApiRoutes.salesmanCheckinByIdRoute(checkinId),
-        ApiRequestType.delete,
-        null,
-        headers: {'Authorization': 'Bearer $accessToken'},
-      );
-      if (response.status == ApiStatus.success) {
-        task.status = ApiStatus.success;
-      } else {
-        task.errorMessage = response.errorMessage;
-        task.status = ApiStatus.fail;
-      }
-    } on Exception catch (e) {
-      task.errorMessage = e.toString();
-      task.status = ApiStatus.fail;
-    }
-    return task;
-  }
 }

@@ -178,20 +178,14 @@ class SalesmanExpenseApiService extends ApiService {
         ));
       }
 
-      final url = ApiRoutes.salesmanExpensesUploadImagesRoute;
-      final cancelToken = CancelToken();
-      cancelTokens[url] = cancelToken;
-
-      final response = await dio.post<dynamic>(
-        url,
-        data: formData,
-        options: Options(headers: {'Authorization': 'Bearer $accessToken'}),
-        cancelToken: cancelToken,
+      final response = await sendReq<dynamic>(
+        ApiRoutes.salesmanExpensesUploadImagesRoute,
+        ApiRequestType.post,
+        formData,
+        headers: {'Authorization': 'Bearer $accessToken'},
       );
 
-      cancelTokens.remove(url);
-
-      if (response.statusCode == 200 || response.statusCode == 201) {
+      if (response.status == ApiStatus.success) {
         final data = response.data;
         if (data is List) {
           task.data =
@@ -208,23 +202,10 @@ class SalesmanExpenseApiService extends ApiService {
         }
         task.status = ApiStatus.success;
       } else {
-        task.errorMessage = (response.data is Map<String, dynamic>)
-            ? (response.data['message'] ?? response.data['error'] ?? '')
-                .toString()
-            : '';
-        task.status = ApiStatus.fail;
+        task.errorMessage = response.errorMessage;
+        task.httpStatusCode = response.httpStatusCode;
+        task.status = response.status;
       }
-    } on DioException catch (e) {
-      if (e.response?.statusCode == 401) {
-        task.status = ApiStatus.unauthorized;
-        task.errorMessage = 'Unauthorized';
-        return task;
-      }
-      task.errorMessage = e.response?.data is Map
-          ? (e.response?.data['message'] ?? e.response?.data['error'] ?? '')
-              .toString()
-          : e.toString();
-      task.status = ApiStatus.fail;
     } on Exception catch (e) {
       task.errorMessage = e.toString();
       task.status = ApiStatus.fail;

@@ -43,13 +43,14 @@ class UserState extends Equatable {
     String? errorMessage,
     bool clearError = false,
     bool clearUser = false,
+    bool clearRole = false,
     List<PartyModel>? parties,
     List<EventModel>? events,
     List<SalesmanExpenseModel>? salesmanExpenses,
   }) {
     return UserState(
       currentUser: clearUser ? null : (currentUser ?? this.currentUser),
-      role: role ?? this.role,
+      role: clearRole ? null : (role ?? this.role),
       isLoading: isLoading ?? this.isLoading,
       errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
       party: party ?? this.party,
@@ -64,6 +65,7 @@ class UserState extends Equatable {
   @override
   List<Object?> get props => [
     currentUser,
+    role,
     isLoading,
     errorMessage,
     party,

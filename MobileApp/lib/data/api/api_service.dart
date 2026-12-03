@@ -7,7 +7,7 @@ import 'api_task.dart';
 class ApiService {
   late final Dio dio;
 
-  final Map<String, CancelToken> cancelTokens = {};
+  final Map<String, Set<CancelToken>> _cancelTokens = {};
 
   ApiService() {
     dio = Dio(
@@ -21,11 +21,11 @@ class ApiService {
     );
   }
 
-  void cancelActiveRequest(String requestId) {
-    CancelToken? cancelToken = cancelTokens[requestId];
-    if (cancelToken != null) {
-      cancelTokens[requestId]?.cancel('Request $requestId cancelled by user');
-      cancelTokens.remove(requestId);
+  void cancelActiveRequest(String url) {
+    final tokens = _cancelTokens.remove(url);
+    if (tokens == null) return;
+    for (final token in tokens) {
+      token.cancel('Request cancelled by user');
     }
   }
 
@@ -37,7 +37,8 @@ class ApiService {
   }) async {
     ApiTask<T> task = ApiTask.empty();
     CancelToken cancelToken = CancelToken();
-    cancelTokens[url] = cancelToken;
+    final tokens = _cancelTokens.putIfAbsent(url, () => <CancelToken>{});
+    tokens.add(cancelToken);
     try {
       final Response<T> res;
       switch (type) {
@@ -46,6 +47,7 @@ class ApiService {
             url,
             data: body,
             options: Options(headers: headers),
+            cancelToken: cancelToken,
           );
           break;
         case ApiRequestType.put:
@@ -53,6 +55,7 @@ class ApiService {
             url,
             data: body,
             options: Options(headers: headers),
+            cancelToken: cancelToken,
           );
           break;
         case ApiRequestType.delete:
@@ -60,6 +63,7 @@ class ApiService {
             url,
             data: body,
             options: Options(headers: headers),
+            cancelToken: cancelToken,
           );
           break;
         case ApiRequestType.get:
@@ -67,6 +71,7 @@ class ApiService {
             url,
             data: body,
             options: Options(headers: headers),
+            cancelToken: cancelToken,
           );
       }
       if (res.statusCode == 200 || res.statusCode == 201) {
@@ -82,8 +87,12 @@ class ApiService {
       }
     } on DioException catch (e) {
       if (e.response?.statusCode == 401) {
+        final data = e.response?.data;
+        final message = data is Map ? (data['error'] ?? data['message']) : null;
         task.status = ApiStatus.unauthorized;
-        task.errorMessage = 'Unauthorized';
+        task.httpStatusCode = 401;
+        final detail = message?.toString().trim() ?? '';
+        task.errorMessage = detail.isEmpty ? 'Unauthorized' : detail;
         return task;
       }
       if (CancelToken.isCancel(e)) {
@@ -118,8 +127,12 @@ class ApiService {
         }
         logger.d('Error response ${task.errorMessage}');
       }
+    } finally {
+      tokens.remove(cancelToken);
+      if (tokens.isEmpty && identical(_cancelTokens[url], tokens)) {
+        _cancelTokens.remove(url);
+      }
     }
-    cancelTokens.remove(url);
     return task;
   }
 

@@ -48,7 +48,8 @@ class UserRepo {
       return _roles;
     } else {
       _errorMessage = response.errorMessage;
-      return _roles;
+      _roles = null;
+      return null;
     }
   }
 

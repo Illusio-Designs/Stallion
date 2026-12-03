@@ -25,3 +25,18 @@ const allowedRoles = [
   UserRoles.party,
   UserRoles.distributor,
 ];
+
+/// Picks an assigned role that the mobile app supports.
+UserRoles? selectMobileRole(
+  Iterable<String?> assignedRoles, {
+  String? preferred,
+}) {
+  final names = assignedRoles.toSet();
+  UserRoles? firstSupported;
+  for (final role in allowedRoles) {
+    if (!names.contains(role.roleName)) continue;
+    if (role.roleName == preferred) return role;
+    firstSupported ??= role;
+  }
+  return firstSupported;
+}

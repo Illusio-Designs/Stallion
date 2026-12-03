@@ -106,24 +106,6 @@ class SalesmanCheckinRepo {
     }
   }
 
-  Future<bool> deleteCheckin(String checkinId) async {
-    final accessToken = await sharedPrefService.getAccessToken();
-    if (accessToken.isEmpty) {
-      _errorMessage = 'Access token is empty';
-      return false;
-    }
-    final response = await salesmanCheckinApiService.deleteSalesmanCheckin(
-      accessToken: accessToken,
-      checkinId: checkinId,
-    );
-    if (response.status == ApiStatus.success) {
-      return true;
-    } else {
-      _errorMessage = response.errorMessage;
-      return false;
-    }
-  }
-
   Future<void> _reloadCheckins() async {
     if (_salesmanId != null && _salesmanId!.isNotEmpty) {
       await getCheckins(_salesmanId!);

@@ -63,17 +63,4 @@ class CheckinNotifier extends StateNotifier<CheckinState> {
       return false;
     }
   }
-
-  Future<bool> deleteCheckin(String checkinId) async {
-    state = state.copyWith(errorMessage: '');
-    final result = await salesmanCheckinRepo.deleteCheckin(checkinId);
-    if (result) {
-      final checkins = await salesmanCheckinRepo.reloadAfterMutation();
-      state = state.copyWith(checkins: checkins);
-      return true;
-    } else {
-      state = state.copyWith(errorMessage: salesmanCheckinRepo.errorMessage);
-      return false;
-    }
-  }
 }
