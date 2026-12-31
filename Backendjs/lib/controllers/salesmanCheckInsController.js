@@ -8,6 +8,7 @@ const sequelize = require('../constants/database');
 const { SalesmanCheckInType } = require('../constants/enums');
 const { checkVisitLocation } = require('../utils/geo');
 const { learnShopSpot } = require('../utils/shopSpot');
+const { isStoreReviewUser } = require('../utils/storeReview');
 const { salesmanCoversState } = require('../utils/workingStates');
 const { isOfficeRole, hasRole } = require('../utils/roleHelpers');
 
@@ -322,7 +323,8 @@ class SalesmanCheckInsController {
                 }
                 // 50m from the saved shop spot; 150m the first time (point from the address), then
                 // the phone's position is saved as the shop's precise spot.
-                const visitCheck = checkVisitLocation({
+                // The store-review test account is exempt: reviewers cannot be at the shop.
+                const visitCheck = isStoreReviewUser(req.user) ? { ok: true, distance: null } : checkVisitLocation({
                     deviceLat: fields.latitude, deviceLng: fields.longitude, accuracy: body.accuracy,
                     party: checkinParty, action: 'check in',
                 });
