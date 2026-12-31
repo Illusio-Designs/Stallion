@@ -5,4 +5,8 @@ const allowedNumbers = [
     '+917603030303',
 ];
 
-module.exports = { allowedNumbers };
+// Store-review test account(s). These logins may save visits and visit orders from
+// anywhere, because app reviewers cannot stand at a shop. Never add a real salesman.
+const storeReviewNumbers = ['+917600032000'];
+
+module.exports = { allowedNumbers, storeReviewNumbers };

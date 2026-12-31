@@ -23,6 +23,6 @@ SPEC CHECKSUMS:
   location: 155caecf9da4f280ab5fe4a55f94ceccfab838f8
   permission_handler_apple: 4ed2196e43d0651e8ff7ca3483a069d469701f2d
 
-PODFILE CHECKSUM: 2deeb2d4ab1ffb916a0b419ef588e2ac42dc21d4
+PODFILE CHECKSUM: ec11ae5280c36bda81d41ccd060db5372f0d292f
 
 COCOAPODS: 1.17.0

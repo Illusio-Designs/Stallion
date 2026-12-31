@@ -10,6 +10,7 @@ import '../../../routes/routes.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/text_styles.dart';
 import '../../../utils/image_asset_paths.dart';
+import '../../../widgets/legal_links.dart';
 import '../../../widgets/snackbar/custom_snackbar.dart';
 
 class LoginScreen extends HookConsumerWidget {
@@ -199,6 +200,8 @@ class LoginScreen extends HookConsumerWidget {
                         ),
                       ),
                     ),
+                    const SizedBox(height: 12),
+                    const LegalLinks(),
                   ],
                 ),
               ),

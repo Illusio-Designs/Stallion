@@ -41,6 +41,11 @@ post_install do |installer|
     flutter_additional_ios_build_settings(target)
 
     target.build_configurations.each do |config|
+      # Flutter is provided via Swift Package Manager, so the CocoaPods 'Flutter'
+      # pod is a placeholder. Xcode's module verifier compiles pod modules in
+      # isolation and can't find <Flutter/Flutter.h>, breaking Release/Archive.
+      config.build_settings['ENABLE_MODULE_VERIFIER'] = 'NO'
+
       # You can remove unused permissions here
       # for more information: https://github.com/Baseflow/flutter-permission-handler/blob/main/permission_handler_apple/ios/Classes/PermissionHandlerEnums.h
       # e.g. when you don't need camera permission, just add 'PERMISSION_CAMERA=0'

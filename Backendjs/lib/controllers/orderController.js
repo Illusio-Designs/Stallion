@@ -3,6 +3,7 @@ const { logAudit } = require('../utils/auditLogger');
 const Party = require('../models/Party');
 const { checkVisitLocation, distanceMeters } = require('../utils/geo');
 const { learnShopSpot } = require('../utils/shopSpot');
+const { isStoreReviewUser } = require('../utils/storeReview');
 const { ensurePartyCoords } = require('../utils/geocode');
 const Distributor = require('../models/distributor');
 const Salesman = require('../models/Salesman');
@@ -940,7 +941,8 @@ class OrderController {
                 // Distance between the party's saved latitude/longitude and the phone's:
                 // 50m for a precise spot, 150m the first time (the point still comes from the
                 // address), after which the phone's position is saved as the precise spot.
-                const visitCheck = checkVisitLocation({
+                // The store-review test account is exempt: reviewers cannot be at the shop.
+                const visitCheck = isStoreReviewUser(req.user) ? { ok: true, distance: null } : checkVisitLocation({
                     deviceLat: latitude, deviceLng: longitude, accuracy: req.body.accuracy,
                     party: visitParty, action: 'place a visit order',
                 });

@@ -28,6 +28,7 @@ import '../../../widgets/buttons/circle_icon_button.dart';
 import '../../../widgets/buttons/primary_button.dart';
 import '../../../widgets/buttons/secondary_button.dart';
 import '../../../widgets/inputs/input_box.dart';
+import '../../../widgets/legal_links.dart';
 import '../../../widgets/snackbar/custom_snackbar.dart';
 
 class ProfileView extends StatefulHookConsumerWidget {
@@ -326,6 +327,9 @@ class _ProfileViewState extends ConsumerState<ProfileView> {
                   ],
                 ),
               ),
+              const SizedBox(height: 16),
+              const LegalLinks(),
+              const SizedBox(height: 24),
             ],
           ),
         ),
